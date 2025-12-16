@@ -1,0 +1,67 @@
+1 Selecionar o nome dos castelos e o nome de suas respectivas regiões. O resultado deve conter 7 linhas.
+2 Selecionar o nome dos castelos da região Norte. Exibir os resultados em ordem decrescente. O resultado deve conter 2 linhas.
+3 Selecionar o nome das regiões do continente Westeros. Exibir os resultados em ordem crescente. O resultado deve conter 9 linhas.
+4 Selecionar todas as casas que tiveram o castelo de Pedra do Dragão como sede. Exibir os resultados pela ordem de ocorrência (atributo ordem em sede).  O resultado deve conter 2 linhas.
+5 Selecionar o nome e o estado de todos os filhos de Eddard Stark. O resultado deve conter 2 linhas.
+6 Selecionar o nome de todos os lordes da casa Stark. Exibir os resultados em ordem decrescente da ocorrência (atributo ordem em lorde). O resultado deve conter 3 linhas.
+7 Selecionar o nome de todas as pessoas com o sobrenome Stark. O resultado deve conter 5 linhas.
+8 Selecionar o nome das pessoas cuja casa de origem é Bolton. O resultado deve conter 3 linhas.
+9 Selecionar o nome das pessoas que estão vivas. A pessoa está viva se o estado dela for V. O resultado deve conter 12 linhas.
+10 Selecionar o lema da casa Stark. O resultado deve conter 1 linha.
+11 Selecionar o nome, o nome do pai, o nome da mãe e o nome da casa de origem de todas as pessoas. Exibir inclusive aquelas pessoas que não tem o pai ou a mãe informados. Exibir os resultados em ordem crescente do nome da pessoa. O resultado deve conter 30 linhas.
+
+--1
+SELECT c.nome AS castelo , r.nome AS regiao
+FROM castelo c
+Join regiao r ON c.cod_regiao = r.codigo
+--2
+SELECT c.nome AS castelo
+FROM castelo c
+JOIN regiao r ON c.cod_regiao = r.codigo
+WHERE r.nome= 'Norte' 
+ORDER by r.nome desc
+--3
+SELECT r.nome
+from regiao r
+join continente c ON r.cod_continente = c.codigo
+where c nome'Westeros'
+order by r.nome
+--4
+SELECT cs.nome s.nome
+from casa cs
+join castelo ct ON s.cod_casa = ct.codigo
+join castelo cs ON s.cod_castelo = ct.codigo
+where ct.nome = 'pedra do dragao'
+order by s.ordem
+--5
+SELECT filho.nome, filho.estado
+FROM pessoa filho
+JOIN pessoa pai ON filho.cod_pai = pai.codigo
+WHERE pai.nome ='Eddard Stark'
+--6
+select * 
+join lorde l ON l cod_casa = c.codigo
+join pessoas p ON l.cod_pessoa =p.codigo
+where c.nome 'stark'
+order by l.ordem DESC 
+--7
+select nome from pessoa where nome like '%stark'
+--8
+select p.nome
+from pessoa p
+join casa c ON p.cod_casa_origem = c.codigo
+where c.nome= 'bolton'
+--9
+SELECT nome
+fROM pessoa
+WHERE estado='V'
+--10
+SELECT lema
+FROM casa
+WHERE nome='Stark'
+--11
+select *
+from pessoa f
+join pessoas p ON f_cod_pai = p.codigo
+join pessoas p ON f_cod_mae = p.codigo
+join casa cIB f.
